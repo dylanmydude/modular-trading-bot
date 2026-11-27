@@ -55,3 +55,6 @@ GEMINI.md
 *.key
 *.p12
 *.pfx
+
+# Public project overview; other Markdown files remain private.
+!/README.md
