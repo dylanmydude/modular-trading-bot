@@ -1,0 +1,114 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: modular-trading-bot-api:phase1
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql+psycopg://trading_app:local-app-only@postgres:5432/trading_bot}
+      MANAGEMENT_READ_TOKEN: ${MANAGEMENT_READ_TOKEN:-local-read-token-change-me}
+      MANAGEMENT_OPERATOR_TOKEN: ${MANAGEMENT_OPERATOR_TOKEN:-local-operator-token-change-me}
+      MANAGEMENT_READ_ACTOR: ${MANAGEMENT_READ_ACTOR:-management-reader}
+      MANAGEMENT_OPERATOR_ACTOR: ${MANAGEMENT_OPERATOR_ACTOR:-management-operator}
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    networks:
+      - application
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: modular-trading-bot-api:phase1
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql+psycopg://trading_app:local-app-only@postgres:5432/trading_bot}
+      REPORT_ARTIFACT_ROOT: /srv/app/report_artifacts
+      WORKER_ID: ${WORKER_ID:-general-worker}
+    command: ["python", "-m", "app.workers.main"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - report-artifacts:/srv/app/report_artifacts
+    networks:
+      - application
+
+  paper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: modular-trading-bot-api:phase1
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql+psycopg://trading_app:local-app-only@postgres:5432/trading_bot}
+      PAPER_WORKER_ID: ${PAPER_WORKER_ID:-paper-worker}
+    command: ["python", "-m", "app.paper_trading.main"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - application
+
+  postgres:
+    image: postgres:16.13-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-trading_bot}
+      POSTGRES_USER: ${POSTGRES_USER:-trading_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:-local-admin-only}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD:-local-migration-only}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-local-app-only}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - application
+
+  db-bootstrap:
+    image: postgres:16.13-bookworm
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-trading_admin}
+      PGPASSWORD: ${POSTGRES_ADMIN_PASSWORD:-local-admin-only}
+      POSTGRES_USER: ${POSTGRES_USER:-trading_admin}
+      POSTGRES_DB: ${POSTGRES_DB:-trading_bot}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD:-local-migration-only}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-local-app-only}
+      LEGACY_POSTGRES_USER: ${LEGACY_POSTGRES_USER:-trading_bot}
+      LEGACY_POSTGRES_PASSWORD: ${LEGACY_POSTGRES_PASSWORD:-local-development-only}
+    command: ["/bin/sh", "/bootstrap/init-roles.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./docker/postgres/init-roles.sh:/bootstrap/init-roles.sh:ro
+    networks:
+      - application
+
+  migrate:
+    image: modular-trading-bot-api:phase1
+    environment:
+      DATABASE_URL: ${MIGRATION_DATABASE_URL:-postgresql+psycopg://trading_migrator:local-migration-only@postgres:5432/trading_bot}
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+    networks:
+      - application
+
+volumes:
+  postgres-data:
+  report-artifacts:
+
+networks:
+  application:

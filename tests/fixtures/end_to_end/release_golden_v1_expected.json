@@ -1,0 +1,19 @@
+{
+  "fixture_version": "release-golden-v1",
+  "dataset_checksum": "fb70f945dc48cd5e69efa808f615b0aaecee89f3765ad28664ce00fb9dce1133",
+  "stable_run_key": "release-independent-v1",
+  "configuration_checksum": "6158cb8a14c560b0b7a537dc0ab8bf2c4a5cdb91e5eb0f3ca96c5d963b59ae2f",
+  "run_result_checksum": "d188c740702b46af5ad0e12a5044c7c7305d1183b2ef237e750aa39eb794d1b8",
+  "logical_report_checksum": "63d3c6135236c1a34197c9f257f5e5b1cef36ad11740c6d14a336713913b72c3",
+  "report_content_checksums": [
+    "cabd44642def76d9c0bea16b5cb8c7ed4e437ab3b01aa45a7d9912efef7f9e87",
+    "5752ef59dd127cb12c77d2aebb551674f1d39d6b13a8651242f79c4e23ef583b",
+    "3a16a4f91493cf5380d39d1a3e693f99c8ed3589c83ae8e7277e31f175e80791"
+  ],
+  "stage_counts": [76, 3, 5, 3, 3, 11],
+  "fills": [
+    ["BTC/USDT", "BUY", "2024-01-01 05:15:00+00:00", "16.528920000000000000", "121.030000000000000000", "2.000495187600000000"],
+    ["BTC/USDT", "SELL", "2024-01-01 09:15:00+00:00", "16.528920000000000000", "120.970000000000000000", "1.999503452400000000"],
+    ["ETH/USDT", "BUY", "2024-01-01 09:15:00+00:00", "12.606300000000000000", "110.030000000000000000", "1.387071189000000000"]
+  ]
+}

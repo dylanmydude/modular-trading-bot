@@ -1,0 +1,57 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Python bytecode and caches
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Virtual environments
+venv/
+env/
+
+# Test and coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local environment files
+.env.*
+!.env.example
+
+# Build artefacts
+build/
+dist/
+*.egg-info/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+
+# Generated reports and local runtime data
+reports/
+.postgres-data/
+.runtime/
+
+# Private planning, AI instructions and local credentials
+docs/
+*.md
+*.markdown
+.env*
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.codex/
+.claude/
+.cursor/
+*.pem
+*.key
+*.p12
+*.pfx

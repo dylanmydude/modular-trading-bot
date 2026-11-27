@@ -1,0 +1,43 @@
+{
+  "ema_9": {
+    "seed_closes": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "seed": "5.000000000000000000",
+    "recurrence_close": "11",
+    "recurrence": "6.200000000000000000"
+  },
+  "ema_21": {
+    "seed_closes": [
+      "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11",
+      "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"
+    ],
+    "seed": "11.000000000000000000",
+    "recurrence_close": "23",
+    "recurrence": "12.090909090909090909"
+  },
+  "atr_14": {
+    "seed_true_ranges": [
+      "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"
+    ],
+    "seed": "7.500000000000000000",
+    "recurrence_true_range": "15",
+    "recurrence": "8.035714285714285714"
+  },
+  "volume_20": {
+    "previous_volumes": [
+      "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+      "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"
+    ],
+    "average": "10.500000000000000000",
+    "excluded_current_volume": "100",
+    "next_average": "15.450000000000000000"
+  },
+  "vwap": {
+    "previous_session_typical_price": "10",
+    "previous_session_volume": "2",
+    "midnight_typical_price": "20",
+    "midnight_volume": "1",
+    "second_typical_price": "30",
+    "second_volume": "3",
+    "second_vwap": "27.500000000000000000"
+  }
+}
